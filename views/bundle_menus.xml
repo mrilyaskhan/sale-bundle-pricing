@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_product_bundle"
+              name="Product Bundles"
+              parent="sale.sale_menu_root"
+              action="action_product_bundle"
+              sequence="58"
+              groups="sales_team.group_sale_manager"/>
+</odoo>

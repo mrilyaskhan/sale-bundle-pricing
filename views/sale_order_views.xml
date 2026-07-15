@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_bundle" model="ir.ui.view">
+        <field name="name">sale.order.form.bundle</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//button[@name='action_confirm']" position="before">
+                <button name="action_apply_bundles" type="object"
+                        string="🎁 Apply Bundles" class="btn-secondary"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']" position="before">
+                <div class="alert alert-success" role="alert"
+                     invisible="not bundle_ids">
+                    🎉 Bundle pricing applied: <field name="bundle_ids" widget="many2many_tags" readonly="1"/>
+                    &nbsp;|&nbsp; Total Savings: <field name="bundle_savings" widget="monetary"
+                    options="{'currency_field':'currency_id'}" readonly="1"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="after">
+                <field name="bundle_applied" column_invisible="1"/>
+                <field name="bundle_name" string="Bundle" optional="show" readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

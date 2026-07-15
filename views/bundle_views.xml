@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_bundle_tree" model="ir.ui.view">
+        <field name="name">product.bundle.tree</field>
+        <field name="model">product.bundle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="discount_type"/>
+                <field name="discount_percent" invisible="discount_type != 'percent'"/>
+                <field name="fixed_price" invisible="discount_type != 'fixed'"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_product_bundle_form" model="ir.ui.view">
+        <field name="name">product.bundle.form</field>
+        <field name="model">product.bundle</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="discount_type"/>
+                            <field name="discount_percent"
+                                   invisible="discount_type != 'percent'"/>
+                            <field name="fixed_price"
+                                   invisible="discount_type != 'fixed'"
+                                   widget="monetary"
+                                   options="{'currency_field':'currency_id'}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Bundle description or promotion details..."/>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="min_qty"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_bundle" model="ir.actions.act_window">
+        <field name="name">Product Bundles</field>
+        <field name="res_model">product.bundle</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first product bundle!
+            </p>
+        </field>
+    </record>
+</odoo>
